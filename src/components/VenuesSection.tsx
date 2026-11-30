@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, ExternalLink, Calendar, CheckCircle2, ChevronDown } from 'lucide-react';
 import { WEDDING_VENUES } from '../data/weddingData';
+import { MandirShikharDivider } from './RamMandirMotifs';
 
 export const VenuesSection: React.FC = () => {
   const [activeVenueTab, setActiveVenueTab] = useState<'imperial' | 'icon'>('imperial');
@@ -12,19 +13,21 @@ export const VenuesSection: React.FC = () => {
 
   return (
     <section id="venues" className="relative py-20 bg-[#FFFDF9] border-t border-gold/30 overflow-hidden">
-      {/* Personalized Couple Photo Background: Celebratory Journey */}
+      {/* Ayodhya Ram Mandir Sandstone Toran Courtyard Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
-          src="/assets/couple/couple_boat_backwaters.jpg"
-          alt="Sakshi & Abhishek Celebrating"
-          className="w-full h-full object-cover object-center opacity-25 sm:opacity-15 filter contrast-[1.05]"
+          src="/assets/ram_mandir/venues_bg.jpg"
+          alt="Ayodhya Ram Mandir Carved Sandstone Courtyard"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-[#FFFDF9]/70 to-[#FFFDF9]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-12 bg-[#FFFDF9]/70 backdrop-blur-[2px] rounded-2xl px-5 py-5 border border-gold/30 shadow-sm">
           <div className="flex items-center justify-center gap-2 mb-2 text-burgundy font-serif font-bold text-sm tracking-widest uppercase">
             <span className="text-gold">✦</span>
             <span>Where to Celebrate</span>
@@ -39,11 +42,7 @@ export const VenuesSection: React.FC = () => {
             Two magnificent locations in Bengaluru, Karnataka carefully chosen to host our celebrations.
           </p>
 
-          <div className="flex items-center justify-center w-36 mx-auto mt-4">
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-            <span className="mx-2 text-gold text-xs">🏛️</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-          </div>
+          <MandirShikharDivider className="w-56 sm:w-72 mx-auto mt-4" />
         </div>
 
         {/* Venue Cards Grid */}

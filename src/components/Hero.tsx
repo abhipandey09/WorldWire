@@ -1,13 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, ChevronDown } from 'lucide-react';
+import { Calendar, MapPin, ChevronDown, Share2, Check } from 'lucide-react';
 import { WEDDING_COUPLE } from '../data/weddingData';
 import { Countdown } from './Countdown';
+import { MandirShikharDivider } from './RamMandirMotifs';
 
 export const Hero: React.FC = () => {
+  const [copiedShare, setCopiedShare] = useState(false);
+
   const scrollToCeremonies = () => {
     const el = document.querySelector('#ceremonies');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleShareInvite = async () => {
+    const shareUrl = 'https://mytomboy360.com/';
+    const shareText =
+      'With the divine blessings of Prabhu Shri Ram, Maa Sita & our families, you are cordially invited to celebrate the wedding of Abhishek & Sakshi on 26 & 27 January 2027 in Bengaluru.';
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Abhishek & Sakshi | Wedding Invitation',
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard if dismissed or unavailable
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -22,7 +50,7 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
           src="/assets/couple/couple_romantic_embrace.jpg"
-          alt="Sakshi & Abhishek"
+          alt="Abhishek & Sakshi"
           className="w-full h-full object-cover object-top opacity-30 sm:opacity-20 filter contrast-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/80 via-[#FFFDF9]/55 to-[#FFFDF9]/90" />
@@ -42,10 +70,15 @@ export const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
         {/* Sacred Mantra Header */}
-        <div className="flex items-center gap-2 mb-2 text-burgundy font-serif font-bold text-base sm:text-xl tracking-widest">
+        <div className="flex items-center gap-2 mb-1 text-burgundy font-serif font-bold text-base sm:text-xl tracking-widest">
           <span className="text-gold text-sm sm:text-base">✦</span>
           <span>{WEDDING_COUPLE.invitationMantra}</span>
           <span className="text-gold text-sm sm:text-base">✦</span>
+        </div>
+
+        {/* Ayodhya Ram Mandir Sacred Blessing */}
+        <div className="text-marigold-saffron font-serif font-semibold text-xs sm:text-sm tracking-widest mb-2">
+          {WEDDING_COUPLE.ramMandirMantra}
         </div>
 
         {/* Tagline */}
@@ -53,12 +86,8 @@ export const Hero: React.FC = () => {
           {WEDDING_COUPLE.tagline}
         </p>
 
-        {/* Golden Ornamental Divider */}
-        <div className="flex items-center justify-center w-64 sm:w-80 my-3">
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-          <div className="mx-2 w-2 h-2 rotate-45 bg-gold" />
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-        </div>
+        {/* Ayodhya Ram Mandir Shikhar & Deepotsav Divider */}
+        <MandirShikharDivider className="w-64 sm:w-80 my-3" />
 
         {/* Visual Focal Point: Regal Couple Typography */}
         <motion.div
@@ -68,7 +97,7 @@ export const Hero: React.FC = () => {
           className="my-3 sm:my-4"
         >
           <h1 className="font-script text-6xl sm:text-8xl md:text-9xl text-gold font-normal leading-none drop-shadow-md tracking-tight">
-            Sakshi
+            Abhishek
           </h1>
           <div className="my-1 sm:my-2 flex items-center justify-center gap-3">
             <span className="h-[1px] w-12 sm:w-20 bg-gold/50" />
@@ -76,7 +105,7 @@ export const Hero: React.FC = () => {
             <span className="h-[1px] w-12 sm:w-20 bg-gold/50" />
           </div>
           <h1 className="font-script text-6xl sm:text-8xl md:text-9xl text-gold font-normal leading-none drop-shadow-md tracking-tight">
-            Abhishek
+            Sakshi
           </h1>
         </motion.div>
 
@@ -100,6 +129,26 @@ export const Hero: React.FC = () => {
               Bengaluru, Karnataka
             </span>
           </div>
+        </div>
+
+        {/* One-Tap Share Invitation Action */}
+        <div className="mt-3">
+          <button
+            onClick={handleShareInvite}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-burgundy/90 hover:bg-burgundy text-white border border-gold/60 shadow-sm font-cinzel text-[11px] sm:text-xs font-semibold tracking-wider transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            {copiedShare ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-gold" />
+                <span>Invitation Link Copied!</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="w-3.5 h-3.5 text-gold" />
+                <span>Share Wedding Invitation</span>
+              </>
+            )}
+          </button>
         </div>
 
         {/* Live Dynamic Countdown Section */}

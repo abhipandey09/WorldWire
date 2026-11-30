@@ -20,7 +20,7 @@ export const EventInvitationModal: React.FC<EventInvitationModalProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${event.name} - Sakshi & Abhishek Wedding`,
+          title: `${event.name} - Abhishek & Sakshi Wedding`,
           text: `${event.name} on ${event.dateStr} at ${event.venueName}.`,
           url: window.location.href,
         });

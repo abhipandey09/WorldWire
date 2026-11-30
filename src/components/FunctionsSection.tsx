@@ -6,6 +6,7 @@ import { WeddingEvent } from '../types';
 import { EventCard } from './EventCard';
 import { EventInvitationModal } from './EventInvitationModal';
 import { CalendarModal } from './CalendarModal';
+import { MandirShikharDivider, DeepotsavDiya } from './RamMandirMotifs';
 
 export const FunctionsSection: React.FC = () => {
   const [selectedEventForCard, setSelectedEventForCard] = useState<WeddingEvent | null>(null);
@@ -17,14 +18,16 @@ export const FunctionsSection: React.FC = () => {
 
   return (
     <section id="ceremonies" className="relative py-20 bg-ivory/60 border-t border-b border-gold/30 overflow-hidden">
-      {/* Personalized Couple Photo Background: Ring Ceremony Celebrations */}
+      {/* Ayodhya Ram Mandir Mandapa Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
-          src="/assets/couple/couple_ring_ceremony_portrait.jpg"
-          alt="Sakshi & Abhishek Ring Ceremony"
-          className="w-full h-full object-cover object-center opacity-25 sm:opacity-15 filter contrast-[1.05]"
+          src="/assets/ram_mandir/ceremonies_bg.jpg"
+          alt="Ayodhya Ram Mandir Carved Sandstone Mandapa"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-ivory/70 to-[#FFFDF9]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
       </div>
 
       {/* Background Ambience */}
@@ -35,7 +38,7 @@ export const FunctionsSection: React.FC = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 bg-[#FFFDF9]/70 backdrop-blur-[2px] rounded-2xl px-5 py-5 border border-gold/30 shadow-sm">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -67,17 +70,13 @@ export const FunctionsSection: React.FC = () => {
             Join us across two days of joyous traditions, music, sacred pheras, and heartfelt memories.
           </motion.p>
 
-          <div className="flex items-center justify-center w-40 mx-auto mt-4">
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-            <span className="mx-2 text-gold text-xs">🪷</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-          </div>
+          <MandirShikharDivider className="w-56 sm:w-72 mx-auto mt-4" />
         </div>
 
         {/* Day 1: Tuesday, 26 January 2027 Group */}
         <div className="mb-14">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-3 h-3 rotate-45 bg-gold" />
+          <div className="flex items-center gap-3 mb-6 bg-[#FFFDF9]/80 backdrop-blur-[2px] px-4 py-2.5 rounded-xl border border-gold/30 shadow-sm">
+            <DeepotsavDiya className="w-5 h-5 shrink-0" />
             <h3 className="font-cinzel font-bold text-lg sm:text-xl text-burgundy tracking-wide">
               DAY 1 &bull; TUESDAY, 26 JANUARY 2027
             </h3>
@@ -101,8 +100,8 @@ export const FunctionsSection: React.FC = () => {
 
         {/* Day 2: Wednesday, 27 January 2027 Group */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-3 h-3 rotate-45 bg-gold" />
+          <div className="flex items-center gap-3 mb-6 bg-[#FFFDF9]/80 backdrop-blur-[2px] px-4 py-2.5 rounded-xl border border-gold/30 shadow-sm">
+            <DeepotsavDiya className="w-5 h-5 shrink-0" />
             <h3 className="font-cinzel font-bold text-lg sm:text-xl text-burgundy tracking-wide">
               DAY 2 &bull; WEDNESDAY, 27 JANUARY 2027
             </h3>

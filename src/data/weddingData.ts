@@ -1,11 +1,12 @@
 import { WeddingEvent, Venue } from '../types';
 
 export const WEDDING_COUPLE = {
-  bride: 'Sakshi',
   groom: 'Abhishek',
-  title: 'Sakshi & Abhishek',
+  bride: 'Sakshi',
+  title: 'Abhishek & Sakshi',
   tagline: 'Two Souls, One Beautiful Journey',
   invitationMantra: '॥ श्री गणेशाय नमः ॥',
+  ramMandirMantra: '॥ श्री सीता रामाभ्यां नमः ॥',
   subMantra: '॥ श्री जीण माता नमः ॥',
   invitationText: 'Together with their families, cordially invite you to celebrate the auspicious wedding of their children.',
   weddingDate: '26 & 27 January 2027',
@@ -170,7 +171,7 @@ export const STORY_MILESTONES = [
   {
     title: 'The Serendipitous Beginning',
     heading: 'When Destinies Aligned',
-    description: 'Like a melody composed by the cosmos, Sakshi and Abhishek first met and discovered a quiet understanding that felt like coming home.',
+    description: 'Like a melody composed by the cosmos, Abhishek and Sakshi first met and discovered a quiet understanding that felt like coming home.',
     icon: 'heart',
     image: '/assets/couple/couple_heart_lake.jpg'
   },
@@ -184,7 +185,7 @@ export const STORY_MILESTONES = [
   {
     title: 'The Sacred Vow',
     heading: 'Two Souls, One Forever',
-    description: 'Hand in hand, surrounding the sacred Agni with the divine blessings of Lord Ganesha and Jeen Mata, stepping into eternity as one.',
+    description: 'Hand in hand, surrounding the sacred Agni like Prabhu Shri Ram and Maa Sita in Ayodhya Dham, with the divine blessings of Lord Ganesha and Jeen Mata, stepping into eternity as one.',
     icon: 'infinity',
     image: '/assets/couple/couple_sunset_proposal.jpg'
   }
@@ -197,7 +198,7 @@ export function getGoogleCalendarUrl(event: WeddingEvent): string {
   
   const toUtcString = (d: Date) => d.toISOString().replace(/-|:|\.\d\d\d/g, '');
   
-  const title = encodeURIComponent(`${event.name} - Sakshi & Abhishek Wedding`);
+  const title = encodeURIComponent(`${event.name} - Abhishek & Sakshi Wedding`);
   const details = encodeURIComponent(`${event.subtitle}\n\n${event.description}\n\nVenue: ${event.venueName}\nAddress: ${event.venueAddress}`);
   const location = encodeURIComponent(`${event.venueName}, ${event.venueAddress}`);
   
@@ -209,7 +210,7 @@ export function getOutlookCalendarUrl(event: WeddingEvent): string {
   const start = new Date(event.isoDateTime);
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
   
-  const title = encodeURIComponent(`${event.name} - Sakshi & Abhishek Wedding`);
+  const title = encodeURIComponent(`${event.name} - Abhishek & Sakshi Wedding`);
   const details = encodeURIComponent(`${event.subtitle}\n\n${event.description}\n\nVenue: ${event.venueName}\nAddress: ${event.venueAddress}`);
   const location = encodeURIComponent(`${event.venueName}, ${event.venueAddress}`);
   
@@ -228,7 +229,7 @@ export function downloadIcsFile(event: WeddingEvent) {
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Sakshi & Abhishek Wedding//Digital Invitation//EN',
+    'PRODID:-//Abhishek & Sakshi Wedding//Digital Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -236,7 +237,7 @@ export function downloadIcsFile(event: WeddingEvent) {
     `DTSTAMP:${formatICSDate(new Date())}`,
     `DTSTART:${formatICSDate(start)}`,
     `DTEND:${formatICSDate(end)}`,
-    `SUMMARY:${event.name} - Sakshi & Abhishek Wedding`,
+    `SUMMARY:${event.name} - Abhishek & Sakshi Wedding`,
     `DESCRIPTION:${event.subtitle} \\n\\n${event.description} \\n\\nVenue: ${event.venueName} \\nAddress: ${event.venueAddress}`,
     `LOCATION:${event.venueName}\\, ${event.venueAddress}`,
     'STATUS:CONFIRMED',
@@ -249,7 +250,7 @@ export function downloadIcsFile(event: WeddingEvent) {
   const url = window.URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.setAttribute('download', `${event.id}_sakshi_abhishek_wedding.ics`);
+  link.setAttribute('download', `${event.id}_abhishek_sakshi_wedding.ics`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

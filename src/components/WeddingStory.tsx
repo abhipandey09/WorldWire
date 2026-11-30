@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Sparkles, Infinity, Home, ChevronDown } from 'lucide-react';
 import { STORY_MILESTONES, WEDDING_COUPLE } from '../data/weddingData';
+import { MandirShikharDivider } from './RamMandirMotifs';
 
 export const WeddingStory: React.FC = () => {
   const getIcon = (type: string) => {
@@ -22,19 +23,21 @@ export const WeddingStory: React.FC = () => {
 
   return (
     <section id="story" className="relative py-20 bg-ivory/40 border-t border-gold/30 overflow-hidden">
-      {/* Personalized Couple Photo Background: Romantic Heart at Lake */}
+      {/* Ayodhya Saryu Ghat & Ram Mandir Twilight Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
-          src="/assets/couple/couple_heart_lake.jpg"
-          alt="Sakshi & Abhishek Love Story"
-          className="w-full h-full object-cover object-center opacity-25 sm:opacity-15 filter contrast-[1.05]"
+          src="/assets/ram_mandir/story_bg.jpg"
+          alt="Ayodhya Ram Mandir and Saryu Ghat Deepotsav"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-ivory/70 to-[#FFFDF9]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-xl mx-auto mb-14">
+        <div className="text-center max-w-xl mx-auto mb-14 bg-[#FFFDF9]/70 backdrop-blur-[2px] rounded-2xl px-5 py-5 border border-gold/30 shadow-sm">
           <div className="flex items-center justify-center gap-2 mb-2 text-burgundy font-serif font-bold text-sm tracking-widest uppercase">
             <span className="text-gold">✦</span>
             <span>Our Journey</span>
@@ -46,18 +49,14 @@ export const WeddingStory: React.FC = () => {
           </h2>
 
           <p className="font-script text-3xl sm:text-4xl text-gold mt-2">
-            Sakshi &amp; Abhishek
+            Abhishek &amp; Sakshi
           </p>
 
           <p className="font-cormorant italic text-sm sm:text-base text-[#6E4F41] mt-2 font-medium">
             “You took my hand for a dance... and I chose you for a lifetime.”
           </p>
 
-          <div className="flex items-center justify-center w-32 mx-auto mt-4">
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-            <span className="mx-2 text-gold text-xs">❦</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-          </div>
+          <MandirShikharDivider className="w-56 sm:w-72 mx-auto mt-4" />
         </div>
 
         {/* Vertical Royal Timeline */}
@@ -95,6 +94,8 @@ export const WeddingStory: React.FC = () => {
                         <img
                           src={milestone.image}
                           alt={milestone.heading}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-auto object-contain rounded-xl hover:scale-[1.02] transition-transform duration-300"
                         />
                       </div>

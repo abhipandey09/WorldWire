@@ -138,7 +138,7 @@ export const InvitationCover: React.FC<InvitationCoverProps> = ({ onOpen }) => {
             {/* Regal Couple Names in Shimmering Gold Script Calligraphy */}
             <div className="my-1">
               <h1 className="font-script text-3xl sm:text-5xl text-gold font-normal leading-tight drop-shadow-[0_2px_4px_rgba(198,161,91,0.25)]">
-                Sakshi <span className="font-serif italic text-xl sm:text-2xl text-burgundy/85 mx-0.5">&amp;</span> Abhishek
+                Abhishek <span className="font-serif italic text-xl sm:text-2xl text-burgundy/85 mx-0.5">&amp;</span> Sakshi
               </h1>
             </div>
 

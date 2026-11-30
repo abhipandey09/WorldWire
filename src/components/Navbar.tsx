@@ -9,13 +9,17 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ isPlaying, onToggleMusic }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      setScrollProgress(progress);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -45,6 +49,12 @@ export const Navbar: React.FC<NavbarProps> = ({ isPlaying, onToggleMusic }) => {
             : 'bg-transparent py-4'
         }`}
       >
+        {/* Saffron-Gold Reading Progress Bar */}
+        <div
+          className="absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-burgundy via-marigold-saffron to-gold transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+          aria-hidden="true"
+        />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo / Monogram */}
           <a
@@ -64,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isPlaying, onToggleMusic }) => {
             </div>
             <div className="flex flex-col">
               <span className="font-cinzel font-bold text-xs sm:text-sm tracking-widest text-burgundy">
-                SAKSHI &amp; ABHISHEK
+                ABHISHEK &amp; SAKSHI
               </span>
               <span className="text-[10px] tracking-wider text-[#7A5A4A] font-cormorant italic">
                 26 &amp; 27 January 2027

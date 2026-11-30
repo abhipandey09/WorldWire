@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, Film, Volume2, VolumeX, Maximize2, ChevronDown } from 'lucide-react';
+import { MandirShikharDivider, MandirSilhouetteBackdrop } from './RamMandirMotifs';
 
 interface WeddingFilmSectionProps {
   isPlayingSiteMusic?: boolean;
@@ -66,9 +67,12 @@ export const WeddingFilmSection: React.FC<WeddingFilmSectionProps> = ({
 
   return (
     <section id="film" className="relative py-20 bg-gradient-to-b from-[#1C0D11] via-[#2A1117] to-[#12070A] text-white overflow-hidden">
-      {/* Golden Stage Glow */}
+      {/* Golden Stage Glow & Ayodhya Temple Silhouette */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[700px] h-[340px] sm:h-[500px] bg-gold/10 rounded-full blur-[90px] sm:blur-[140px]" />
+        <div className="absolute bottom-0 inset-x-0 flex justify-center">
+          <MandirSilhouetteBackdrop className="w-full max-w-4xl opacity-[0.08]" />
+        </div>
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
@@ -87,6 +91,8 @@ export const WeddingFilmSection: React.FC<WeddingFilmSectionProps> = ({
           <p className="font-cormorant italic text-base sm:text-lg text-gold/80 mt-2 max-w-xl mx-auto">
             Experience our animated destination wedding invitation, celebrating the beginning of our forever.
           </p>
+
+          <MandirShikharDivider dark className="w-56 sm:w-72 mx-auto mt-4" />
         </div>
 
         {/* Video Player Frame with Gold Filigree Border */}
@@ -123,6 +129,7 @@ export const WeddingFilmSection: React.FC<WeddingFilmSectionProps> = ({
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
+                  aria-label="Play wedding invitation video"
                   className="w-20 h-20 rounded-full bg-gradient-to-tr from-burgundy to-gold p-0.5 shadow-gold-glow flex items-center justify-center"
                 >
                   <div className="w-full h-full rounded-full bg-burgundy/90 flex items-center justify-center pl-1 border border-gold/60">
@@ -141,12 +148,14 @@ export const WeddingFilmSection: React.FC<WeddingFilmSectionProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={togglePlay}
+                  aria-label={isPlaying ? 'Pause video' : 'Play video'}
                   className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
                 </button>
                 <button
                   onClick={toggleMute}
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
                   className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -155,6 +164,7 @@ export const WeddingFilmSection: React.FC<WeddingFilmSectionProps> = ({
 
               <button
                 onClick={handleFullscreen}
+                aria-label="Fullscreen video"
                 className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
               >
                 <Maximize2 className="w-4 h-4" />

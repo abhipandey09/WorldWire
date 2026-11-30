@@ -1,10 +1,38 @@
-import React from 'react';
-import { Heart, Sparkles, ArrowUp } from 'lucide-react';
+import React, { useState } from 'react';
+import { Heart, Sparkles, ArrowUp, Share2, Check } from 'lucide-react';
 import { WEDDING_COUPLE } from '../data/weddingData';
+import { MandirShikharDivider, MandirSilhouetteBackdrop } from './RamMandirMotifs';
 
 export const Footer: React.FC = () => {
+  const [copiedShare, setCopiedShare] = useState(false);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleShareInvite = async () => {
+    const shareUrl = 'https://mytomboy360.com/';
+    const shareText =
+      'With the divine blessings of Prabhu Shri Ram, Maa Sita & our families, you are cordially invited to celebrate the wedding of Abhishek & Sakshi on 26 & 27 January 2027 in Bengaluru.';
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Abhishek & Sakshi | Wedding Invitation',
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -13,10 +41,13 @@ export const Footer: React.FC = () => {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
           src="/assets/couple/couple_romantic_embrace.jpg"
-          alt="Sakshi & Abhishek Forever"
+          alt="Abhishek & Sakshi Forever"
           className="w-full h-full object-cover object-top opacity-15 filter brightness-75 contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B0F]/90 via-[#1A0B0F]/75 to-[#1A0B0F]" />
+        <div className="absolute bottom-0 inset-x-0 flex justify-center">
+          <MandirSilhouetteBackdrop className="w-full max-w-5xl opacity-[0.12]" />
+        </div>
       </div>
 
       {/* Background Golden Glow */}
@@ -25,9 +56,11 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
-        {/* Sacred Sub Mantra */}
-        <div className="text-gold font-serif font-bold text-sm tracking-widest mb-3">
-          {WEDDING_COUPLE.subMantra}
+        {/* Sacred Sub Mantras */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-gold font-serif font-bold text-sm tracking-widest mb-3">
+          <span>{WEDDING_COUPLE.ramMandirMantra}</span>
+          <span className="text-gold/60 hidden sm:inline">✦</span>
+          <span>{WEDDING_COUPLE.subMantra}</span>
         </div>
 
         {/* Monogram */}
@@ -41,7 +74,7 @@ export const Footer: React.FC = () => {
 
         {/* Couple Names */}
         <h2 className="font-script text-4xl sm:text-6xl text-gold font-normal mb-2 drop-shadow">
-          Sakshi <span className="font-serif text-2xl sm:text-3xl text-white/80">&amp;</span> Abhishek
+          Abhishek <span className="font-serif text-2xl sm:text-3xl text-white/80">&amp;</span> Sakshi
         </h2>
 
         {/* Closing Blessing */}
@@ -54,12 +87,8 @@ export const Footer: React.FC = () => {
           {WEDDING_COUPLE.weddingDate} &bull; {WEDDING_COUPLE.location}
         </p>
 
-        {/* Golden Flourish Divider */}
-        <div className="flex items-center justify-center w-48 my-6">
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-          <span className="mx-2 text-gold text-xs">✦</span>
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
-        </div>
+        {/* Ayodhya Ram Mandir Shikhar Divider */}
+        <MandirShikharDivider dark className="w-56 sm:w-72 my-6" />
 
         {/* Mandatory Requested Credit: Design & Developed by Abhishek */}
         <div className="py-2.5 px-6 rounded-full bg-burgundy/60 border border-gold/40 shadow-inner my-2">
@@ -70,9 +99,26 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
+        {/* One-Tap Share Button */}
+        <button
+          onClick={handleShareInvite}
+          className="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/20 hover:bg-gold/30 border border-gold/60 text-gold font-cinzel text-xs font-semibold tracking-wider transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          {copiedShare ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-gold" />
+              <span>Invitation Link Copied!</span>
+            </>
+          ) : (
+            <>
+              <Share2 className="w-3.5 h-3.5 text-gold" />
+              <span>Share Invitation</span>
+            </>
+          )}
+        </button>
+
         {/* Domain Reference */}
-        <p className="text-[11px] text-white/50 font-sans mt-3">
-          &copy; 2027 &bull; Official Digital Wedding Invitation &bull;{' '}
+        <p className="text-[11px] text-white/50 font-sans mt-4">
           <a
             href="https://mytomboy360.com"
             className="text-gold/80 hover:text-gold underline transition-colors"

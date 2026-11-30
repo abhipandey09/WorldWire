@@ -40,7 +40,10 @@ export const EventCard: React.FC<EventCardProps> = ({
         }}
       />
 
-      <div className="p-5 sm:p-7 flex flex-col justify-between h-full">
+      {/* Inner dashed royal filigree frame */}
+      <div className="absolute inset-2.5 top-4 border border-dashed border-gold/30 rounded-xl pointer-events-none" />
+
+      <div className="relative z-10 p-5 sm:p-7 flex flex-col justify-between h-full">
         {/* Top Info: Date Badge & Ceremony Countdown Tag */}
         <div>
           <div className="flex items-center justify-between gap-2 mb-3">
