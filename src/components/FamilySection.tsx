@@ -10,17 +10,19 @@ export const FamilySection: React.FC = () => {
   };
 
   return (
-    <section id="family" className="relative py-20 bg-[#FFFDF9] border-t border-gold/30 overflow-hidden">
-      {/* Ayodhya Ram Mandir Sabhamandapa Sanctuary Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/ram_mandir/family_bg.jpg"
-          alt="Ayodhya Ram Mandir Sabhamandapa Sanctuary"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+    <section id="family" className="relative py-20 bg-[#FFFDF9] border-t border-gold/30 overflow-x-clip">
+      {/* Ayodhya Ram Mandir Sabhamandapa Sanctuary Background (sticky viewport-height framing) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+          <img
+            src="/assets/ram_mandir/family_bg.jpg"
+            alt="Ayodhya Ram Mandir Sabhamandapa Sanctuary"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+        </div>
         <div className="absolute bottom-0 inset-x-0 flex justify-center">
           <MandirSilhouetteBackdrop className="w-full max-w-4xl opacity-[0.06]" />
         </div>

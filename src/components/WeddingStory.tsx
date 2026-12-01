@@ -22,17 +22,19 @@ export const WeddingStory: React.FC = () => {
   };
 
   return (
-    <section id="story" className="relative py-20 bg-ivory/40 border-t border-gold/30 overflow-hidden">
-      {/* Ayodhya Saryu Ghat & Ram Mandir Twilight Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/ram_mandir/story_bg.jpg"
-          alt="Ayodhya Ram Mandir and Saryu Ghat Deepotsav"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+    <section id="story" className="relative py-20 bg-ivory/40 border-t border-gold/30 overflow-x-clip">
+      {/* Ayodhya Saryu Ghat & Ram Mandir Twilight Background (sticky viewport-height framing) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+          <img
+            src="/assets/ram_mandir/story_bg.jpg"
+            alt="Ayodhya Ram Mandir and Saryu Ghat Deepotsav"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+        </div>
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">

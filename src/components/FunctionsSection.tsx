@@ -17,17 +17,19 @@ export const FunctionsSection: React.FC = () => {
   };
 
   return (
-    <section id="ceremonies" className="relative py-20 bg-ivory/60 border-t border-b border-gold/30 overflow-hidden">
-      {/* Ayodhya Ram Mandir Mandapa Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/ram_mandir/ceremonies_bg.jpg"
-          alt="Ayodhya Ram Mandir Carved Sandstone Mandapa"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+    <section id="ceremonies" className="relative py-20 bg-ivory/60 border-t border-b border-gold/30 overflow-x-clip">
+      {/* Ayodhya Ram Mandir Mandapa Background (sticky viewport-height framing for mobile & desktop) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+          <img
+            src="/assets/ram_mandir/ceremonies_bg.jpg"
+            alt="Ayodhya Ram Mandir Carved Sandstone Mandapa"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-55 sm:opacity-45 filter saturate-[1.08] contrast-[1.04]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFF8E8]/40 to-[#FFFDF9]/75" />
+        </div>
       </div>
 
       {/* Background Ambience */}

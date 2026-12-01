@@ -60,7 +60,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-[#2D1E18] relative selection:bg-gold selection:text-white overflow-x-hidden w-full max-w-full">
+    <div className="min-h-screen bg-[#FFFDF9] text-[#2D1E18] relative selection:bg-gold selection:text-white overflow-x-clip w-full max-w-full">
       {/* 1. Opening Digital Invitation Card / Envelope */}
       {!hasOpenedInvitation && (
         <InvitationCover onOpen={handleOpenInvitation} />

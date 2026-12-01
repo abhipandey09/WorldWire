@@ -39,21 +39,25 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden">
+    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-x-clip">
       {/* Background Royal Palace Courtyard & Luminous Silk Atmosphere */}
-      <div
-        className="absolute inset-0 bg-cover bg-center pointer-events-none opacity-60 transition-opacity duration-1000"
-        style={{ backgroundImage: `url('/assets/landing_hero_bg.jpg')` }}
-      />
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="sticky top-0 h-[100svh] w-full bg-cover bg-center opacity-60 transition-opacity duration-1000"
+          style={{ backgroundImage: `url('/assets/landing_hero_bg.jpg')` }}
+        />
+      </div>
 
       {/* Personalized Couple Photo Background: Romantic Embrace */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/couple/couple_romantic_embrace.jpg"
-          alt="Abhishek & Sakshi"
-          className="w-full h-full object-cover object-top opacity-30 sm:opacity-20 filter contrast-[1.05]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/80 via-[#FFFDF9]/55 to-[#FFFDF9]/90" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+          <img
+            src="/assets/couple/couple_romantic_embrace.jpg"
+            alt="Abhishek & Sakshi"
+            className="w-full h-full object-cover object-[46%_20%] sm:object-top opacity-30 sm:opacity-20 filter contrast-[1.05]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-[#FFFDF9]/50 to-[#FFFDF9]/90" />
+        </div>
       </div>
 
       {/* Delicate Royal Mandala Watermark Pattern */}

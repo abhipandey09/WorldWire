@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
         <img
           src="/assets/couple/couple_romantic_embrace.jpg"
           alt="Abhishek & Sakshi Forever"
-          className="w-full h-full object-cover object-top opacity-15 filter brightness-75 contrast-125"
+          className="w-full h-full object-cover object-[50%_25%] opacity-15 filter brightness-75 contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B0F]/90 via-[#1A0B0F]/75 to-[#1A0B0F]" />
         <div className="absolute bottom-0 inset-x-0 flex justify-center">
